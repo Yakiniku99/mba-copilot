@@ -17,19 +17,12 @@ function plainText(value: string): string {
     .trim();
 }
 
-function shorten(value: string, limit: number): string {
-  if (value.length <= limit) return value;
-  const clipped = value.slice(0, limit);
-  const lastSpace = clipped.lastIndexOf(' ');
-  return (lastSpace > limit / 2 ? clipped.slice(0, lastSpace) : clipped).trimEnd() + '…';
-}
-
 function idea(title: string, detail: string): Idea | null {
   const cleanTitle = plainText(title).replace(/[:\s]+$/g, '');
   if (!cleanTitle) return null;
   return {
-    title: shorten(cleanTitle, 62),
-    detail: shorten(plainText(detail) || cleanTitle, 155),
+    title: cleanTitle,
+    detail: plainText(detail) || cleanTitle,
   };
 }
 
@@ -41,7 +34,7 @@ function uniqueIdeas(candidates: Array<Idea | null>): Idea[] {
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
-  }).slice(0, 5);
+  }).slice(0, 8);
 }
 
 function keyIdeas(answer: string): Idea[] {
@@ -102,28 +95,28 @@ export default function AnswerConceptMap({
         {open ? 'Hide concept map' : 'Visualize answer'}
       </button>
       {open && (
-        <div role="region" aria-label="Concept map of this answer" className="mt-3 rounded-xl border border-columbia-200 bg-columbia-50 p-4">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-columbia-800">
+        <div role="region" aria-label="Concept map of this answer" className="mt-3 rounded-xl border border-columbia-200 bg-columbia-50 p-3">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-columbia-800">
             Key ideas from this answer
           </p>
-          <div className="mx-auto max-w-sm rounded-xl bg-columbia-800 px-4 py-3 text-center text-white shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-columbia-100">Question</p>
-            <p className="mt-1 text-sm font-medium">{shorten(plainText(question ?? 'This answer'), 120)}</p>
+          <div className="mx-auto max-w-sm rounded-xl bg-columbia-800 px-3 py-2 text-center text-white shadow-sm">
+            <p className="text-[9px] font-semibold uppercase tracking-wide text-columbia-100">Question</p>
+            <p className="mt-1 text-[11px] leading-tight font-medium break-words">{plainText(question ?? 'This answer')}</p>
           </div>
-          <div className="mx-auto h-5 w-px bg-columbia-300" />
-          {ideas.length > 1 && <div className="mx-12 h-px bg-columbia-300" />}
-          <div className="flex gap-3 overflow-x-auto pb-2">
+          <div className="mx-auto h-3 w-px bg-columbia-300" />
+          {ideas.length > 1 && <div className="mx-8 h-px bg-columbia-300" />}
+          <div className="grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-2 2xl:grid-cols-3">
             {ideas.map((item, index) => (
-              <div key={index} className="flex min-w-40 flex-1 flex-col">
-                <div className="mx-auto h-5 w-px bg-columbia-300" />
-                <div className="h-full rounded-xl border border-columbia-200 bg-white p-3 shadow-sm">
-                  <p className="text-sm font-semibold text-columbia-900">{item.title}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+              <div key={index} className="flex min-w-0 flex-col">
+                <div className="mx-auto h-2 w-px bg-columbia-300" />
+                <div className="h-full rounded-lg border border-columbia-200 bg-white p-2 shadow-sm">
+                  <p className="text-[11px] leading-tight font-semibold text-columbia-900 break-words">{item.title}</p>
+                  <p className="mt-1 text-[10px] leading-[1.25] text-slate-700 break-words">{item.detail}</p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-2 text-xs text-columbia-800">
+          <p className="mt-2 text-[10px] leading-tight text-columbia-800">
             This map organizes the answer. Check Sources Used for evidence.
           </p>
         </div>
