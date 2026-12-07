@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDropzone, type DropEvent } from 'react-dropzone';
 import ReactMarkdown from 'react-markdown';
 import DocumentTree from './components/DocumentTree';
+import AnswerConceptMap from './components/AnswerConceptMap';
 import PasswordGate from './components/PasswordGate';
 import SetupDiagnostics from './components/SetupDiagnostics';
 import SettingsModal, { loadSettings } from './components/SettingsModal';
@@ -726,7 +727,7 @@ export default function Home() {
     <PasswordGate>
       <div className="flex flex-col h-screen">
         {diagnostics && !diagnostics.ok && <SetupDiagnostics result={diagnostics} />}
-        <div className="flex flex-1 min-h-0 bg-slate-50">
+        <div className="flex flex-1 min-h-0 bg-columbia-50">
         {/* Error Banner */}
         {error && (
           <div className="fixed top-0 left-0 right-0 z-50 bg-red-500 text-white px-4 py-2 text-center text-sm">
@@ -756,7 +757,7 @@ export default function Home() {
         >
           <div className="p-4 border-b border-slate-200">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-slate-800">Documents</h2>
+              <h2 className="font-semibold text-columbia-900">Documents</h2>
               <button
                 onClick={() => setSidebarOpen(false)}
                 className="p-1 hover:bg-slate-100 rounded lg:hidden"
@@ -864,7 +865,7 @@ export default function Home() {
               <Menu className="w-5 h-5 text-slate-600" />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl font-semibold text-slate-800">MBA Copilot</h1>
+              <h1 className="text-xl font-semibold text-columbia-900">MBA Copilot</h1>
               <div className="flex items-center gap-3">
                 <p className="text-sm text-slate-500 hidden sm:block">
                   Searching {searchScope}
@@ -950,7 +951,7 @@ export default function Home() {
                       className={`max-w-[90%] sm:max-w-[85%] ${
                         msg.role === 'user'
                           ? 'bg-columbia-600 text-white'
-                          : 'bg-white border border-slate-200'
+                          : 'bg-white border border-columbia-200'
                       } rounded-2xl px-4 py-3 shadow-sm`}
                     >
                       <div
@@ -960,6 +961,12 @@ export default function Home() {
                       >
                         <ReactMarkdown>{msg.content}</ReactMarkdown>
                       </div>
+                      {msg.role === 'assistant' && msg.content !== 'Sorry, I encountered an error. Please try again.' && (
+                        <AnswerConceptMap
+                          answer={msg.content}
+                          question={messages[i - 1]?.role === 'user' ? messages[i - 1].content : undefined}
+                        />
+                      )}
                       {msg.sources && msg.sources.length > 0 && (
                         <div className="mt-4 pt-4 border-t border-slate-200">
                           <button
